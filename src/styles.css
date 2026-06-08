@@ -1,0 +1,208 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #10151f;
+  color: #f6f7f2;
+  touch-action: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app,
+#game {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  position: fixed;
+  inset: 0;
+}
+
+canvas {
+  display: block;
+}
+
+#hud {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  padding: max(14px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+}
+
+.topbar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  max-width: 520px;
+}
+
+.stat {
+  min-width: 0;
+  border: 1px solid rgb(255 255 255 / 14%);
+  background: rgb(16 21 31 / 72%);
+  backdrop-filter: blur(10px);
+  border-radius: 8px;
+  padding: 7px 9px;
+}
+
+.stat span {
+  display: block;
+  color: #9fb0bd;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.stat strong {
+  display: block;
+  margin-top: 2px;
+  font-size: clamp(18px, 4.5vw, 26px);
+  line-height: 1;
+}
+
+.meters {
+  display: grid;
+  gap: 7px;
+  width: min(52vw, 260px);
+  margin-top: 9px;
+}
+
+.meter {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 12%);
+}
+
+.meter i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #f05454, #ffbf69);
+  transform-origin: left center;
+}
+
+.meter.energy i {
+  background: linear-gradient(90deg, #3dd6d0, #8cff6b);
+}
+
+.message {
+  position: absolute;
+  left: 50%;
+  top: 47%;
+  display: none;
+  width: min(88vw, 420px);
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  border: 1px solid rgb(255 255 255 / 14%);
+  background: rgb(12 17 25 / 88%);
+  backdrop-filter: blur(14px);
+  border-radius: 8px;
+  padding: 18px;
+  text-align: center;
+  box-shadow: 0 24px 70px rgb(0 0 0 / 35%);
+}
+
+.message.visible {
+  display: grid;
+  gap: 12px;
+}
+
+.message strong {
+  font-size: clamp(32px, 11vw, 52px);
+  line-height: .95;
+}
+
+.message span {
+  color: #c6d2d8;
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+.message button,
+.action {
+  pointer-events: auto;
+  border: 0;
+  color: #111923;
+  font-weight: 900;
+  letter-spacing: 0;
+  touch-action: none;
+  user-select: none;
+}
+
+.message button {
+  height: 48px;
+  border-radius: 8px;
+  background: #8cff6b;
+  font-size: 16px;
+}
+
+.controls {
+  position: absolute;
+  inset: auto 0 max(18px, env(safe-area-inset-bottom)) 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 0 max(18px, env(safe-area-inset-right)) 0 max(18px, env(safe-area-inset-left));
+}
+
+.stick-zone {
+  width: 132px;
+  height: 132px;
+  border: 1px solid rgb(255 255 255 / 13%);
+  border-radius: 50%;
+  background: rgb(255 255 255 / 7%);
+  pointer-events: auto;
+  touch-action: none;
+  position: relative;
+}
+
+.stick {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 58px;
+  height: 58px;
+  margin: -29px 0 0 -29px;
+  border-radius: 50%;
+  background: #f6f7f2;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 34%);
+}
+
+.action-pad {
+  display: grid;
+  grid-template-columns: 76px 76px;
+  gap: 12px;
+  align-items: end;
+}
+
+.action {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  font-size: 13px;
+  box-shadow: 0 12px 34px rgb(0 0 0 / 32%);
+}
+
+.action.shoot {
+  background: #3dd6d0;
+}
+
+.action.dash {
+  transform: translateY(-26px);
+  background: #ffbf69;
+}
+
+@media (min-width: 780px) {
+  .controls {
+    padding-inline: 36px;
+  }
+}

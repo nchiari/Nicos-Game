@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#10151f" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <title>Pulse Runner</title>
+  </head>
+  <body>
+    <div id="app">
+      <div id="game"></div>
+      <div id="hud" aria-live="polite">
+        <div class="topbar">
+          <div class="stat"><span>Score</span><strong id="score">0</strong></div>
+          <div class="stat"><span>Wave</span><strong id="wave">1</strong></div>
+          <div class="stat"><span>Best</span><strong id="best">0</strong></div>
+        </div>
+        <div class="meters">
+          <div class="meter"><i id="hp-meter"></i></div>
+          <div class="meter energy"><i id="energy-meter"></i></div>
+        </div>
+        <div id="message" class="message visible">
+          <strong>Pulse Runner</strong>
+          <span>Drag left to move. Tap right to shoot. Dash through danger.</span>
+          <button id="start-button" type="button">Start</button>
+        </div>
+        <div class="controls">
+          <div id="stick-zone" class="stick-zone"><div id="stick" class="stick"></div></div>
+          <div class="action-pad">
+            <button id="shoot-button" class="action shoot" type="button" aria-label="Shoot">Pulse</button>
+            <button id="dash-button" class="action dash" type="button" aria-label="Dash">Dash</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
