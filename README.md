@@ -1,5 +1,7 @@
 # Pulse Runner
 
+[Play on GitHub Pages](https://nchiari.github.io/Nicos-Game/)
+
 Mobile-first action arcade built with Phaser, TypeScript, and Vite.
 
 ## Play
@@ -18,4 +20,4 @@ npm run dev
 
 ## GitHub Pages
 
-The repository includes `.github/workflows/pages.yml`. Push to `master` or `main`, then enable **Settings > Pages > Source: GitHub Actions** if it is not already enabled.
+GitHub Pages serves the static `index.html` from the `main` branch.
